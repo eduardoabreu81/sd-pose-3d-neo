@@ -65,6 +65,7 @@ Pose up to **4 figures in 3D** in a panel inside txt2img and img2img, turn the c
 
 <p align="center"><img src=".github/images/poses.jpg" alt="12 presets on Anima: hands on hips, arms crossed, waving, thinking, jumping, punching, kicking, hugging knees, seiza, on one knee, lying with feet up, hands behind head seen from above" width="900"></p>
 
+- Each one large, next to the 3D picture it came from and with its prompt, in the **[wiki's Gallery](https://github.com/eduardoabreu81/sd-pose-3d-neo/wiki/Gallery)**
 - **39 presets** in five groups: **Basic**, **Standing** (hands on hips, arms crossed, waving, pointing, peace sign, salute, thinking, looking back...), **Action** (walking, running, jumping, cheering, fighting stance, punching, kicking), **Sitting & kneeling** (cross-legged, hugging knees, leaning back, seiza, on one knee, crouching...) and **Lying** (on the back, side or stomach, cobra, crawling)
 - A preset sets the pose, the hands it needs and the figure's **Tags**: what the prompt says about it
 - **★ Save** keeps your own poses at the bottom of the list, under **My poses** (in this browser)
@@ -104,7 +105,7 @@ Pose up to **4 figures in 3D** in a panel inside txt2img and img2img, turn the c
 
 <p align="center"><img src=".github/images/two-figures.jpg" alt="Five two-figure scenes on Anima: two girls waving and making a V, a man punching a woman in a fighting stance, a woman sitting cross-legged beside a man with hands on hips, a woman and a man with arms crossed facing away from each other, an old man in a suit beside a waving little girl in a yellow dress" width="900"></p>
 
-On Anima, places and one sentence per figure keep who is who and each pose with its figure; with all the tags in one list, the poses and the genders got mixed.
+Each scene large, next to its 3D picture, is in the **[Gallery](https://github.com/eduardoabreu81/sd-pose-3d-neo/wiki/Gallery#two-figures)**. On Anima, places and one sentence per figure keep who is who and each pose with its figure; with all the tags in one list, the poses and the genders got mixed.
 
 ---
 
