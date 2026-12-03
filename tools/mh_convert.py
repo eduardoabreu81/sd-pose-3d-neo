@@ -79,10 +79,8 @@ for s, S in (("l", "L"), ("r", "R")):
             JOINTS[f"{f}{seg}_{s}"] = f"finger{n}-{seg}.{S}____head"
         JOINTS[f"{f}_tip_{s}"] = f"finger{n}-3.{S}____tail"
 
+# gender and age only: the body's weight does not reach the picture (the prompt gives the shape)
 TARGETS = ["macrodetails/caucasian-%s-%s" % (g, a) for g in ("female", "male") for a in ("young", "child")]
-# the weight slider, at average muscle
-TARGETS += ["macrodetails/universal-%s-%s-averagemuscle-%sweight" % (g, a, w)
-            for g in ("female", "male") for a in ("young", "child") for w in ("min", "max")]
 
 # ---- the mesh: the "body" group's faces, its vertices, then the helper vertices the joints need
 verts, faces, group = [], [], None

@@ -17,7 +17,7 @@ import { FIGURE_COLORS } from "./figure.js";
 
 const MAX_FIGURES = 4;
 const BODY_LABELS = {
-    height: "Height (cm)", gender: "Woman / man", age: "Child / adult", weight: "Weight", head: "Head size",
+    height: "Height (cm)", gender: "Woman / man", age: "Child / adult", head: "Head size",
 };
 
 function el(tag, attrs = {}, children = []) {

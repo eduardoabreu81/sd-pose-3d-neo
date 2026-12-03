@@ -141,39 +141,34 @@ export function clampRotation(name, rot) {
 
 // ---------------------------------------------------------------------------------------------------------------- body
 
-// The body is MakeHuman's (pose3d/mhbody.js): gender, age and weight blend its whole-body shapes. Only what changes the
-// silhouette is offered: the 3D pose adapters copy the pose and the proportions, hardly the finer shape of a body.
-export const BODY_DEFAULTS = { height: 165, gender: 0, age: 1, weight: 0.5, head: 1 };
+// The body is MakeHuman's (pose3d/mhbody.js): gender and age blend its whole-body shapes. Only the proportions are
+// offered: the 3D pose adapters copy the pose and the proportions, not the shape of a body (thin, heavy, muscular),
+// which comes from the prompt - so there is no weight.
+export const BODY_DEFAULTS = { height: 165, gender: 0, age: 1, head: 1 };
 
 // [min, max, step]; the order is the panel's
 export const BODY_RANGES = {
     height: [90, 210, 1],
     gender: [0, 1, 0.01],
     age: [0, 1, 0.01],
-    weight: [0, 1, 0.01],
     head: [0.85, 1.4, 0.01],
 };
 
 // a body takes the defaults for what it leaves out
 export const BODY_PRESETS = {
     "Adult woman": { height: 165, gender: 0 },
-    "Slim woman": { height: 170, gender: 0, weight: 0.25 },
-    "Plump woman": { height: 163, gender: 0, weight: 0.8 },
     "Adult man": { height: 178, gender: 1 },
-    "Big man": { height: 185, gender: 1, weight: 0.8 },
-    "Heavy": { height: 172, gender: 0.5, weight: 1 },
-    "Anime girl": { height: 155, gender: 0, age: 0.8, weight: 0.4, head: 1.18 },
-    "Anime boy": { height: 170, gender: 0.9, age: 0.85, weight: 0.4, head: 1.12 },
-    "Teen": { height: 155, gender: 0.5, age: 0.5, weight: 0.45 },
+    "Anime girl": { height: 155, gender: 0, age: 0.8, head: 1.18 },
+    "Anime boy": { height: 170, gender: 0.9, age: 0.85, head: 1.12 },
+    "Teen": { height: 155, gender: 0.5, age: 0.5 },
     "Child": { height: 130, gender: 0.5, age: 0 },
 };
 
-// Scenes from before the MakeHuman body kept other measures (build, and 1 as the middle): only the height and head
-// carry over, and the bust says woman or man.
+// Scenes from before the MakeHuman body kept other measures: only the height and head carry over, and the bust says
+// woman or man. A weight from 0.1.0 is left behind like any measure the panel no longer has.
 function fromOldBody(body) {
     const out = { height: body.height, head: body.head };
     out.gender = Number(body.bust) > 0.15 ? 0 : 1;
-    if (Number.isFinite(Number(body.build))) out.weight = Math.min(1, Math.max(0, 0.5 + (body.build - 1) * 1.2));
     return out;
 }
 

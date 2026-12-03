@@ -1,6 +1,6 @@
 // Pose 3D for Forge Neo - the figure's body: MakeHuman's base mesh (CC0, makehumancommunity.org), shaped by its body
 // targets, with its skin weights mapped onto the panel's bones. tools/mh_convert.py makes pose3d/mh/body.json and
-// body.bin from a MakeHuman checkout; this module loads them and shapes a body: gender, age, weight, head size, height.
+// body.bin from a MakeHuman checkout; this module loads them and shapes a body: gender, age, head size, height.
 
 import * as THREE from "../vendor/three/three.module.js";
 
@@ -56,24 +56,15 @@ export const DATA = await load();
 
 // -------------------------------------------------------------------------------------------------- shaping a body
 
-// 0..1 around 0.5 -> the weights of MakeHuman's min / average / max targets
-function three(v) {
-    return v < 0.5 ? { min: (0.5 - v) * 2, average: 1 - (0.5 - v) * 2, max: 0 } : { min: 0, average: 1 - (v - 0.5) * 2, max: (v - 0.5) * 2 };
-}
-
 export function targetWeights(b) {
     const w = [];
     const sexes = { female: 1 - b.gender, male: b.gender };
     const ages = { young: b.age, child: 1 - b.age };
-    const f = three(b.weight);
     for (const [sex, sw] of Object.entries(sexes)) {
         for (const [age, aw] of Object.entries(ages)) {
             const g = sw * aw;
             if (g < 1e-4) continue;
             w.push([`caucasian-${sex}-${age}`, g]);
-            // average muscle; the average weight is the shape as it is
-            w.push([`universal-${sex}-${age}-averagemuscle-minweight`, g * f.min]);
-            w.push([`universal-${sex}-${age}-averagemuscle-maxweight`, g * f.max]);
         }
     }
     return w.filter(([, x]) => x > 1e-4);

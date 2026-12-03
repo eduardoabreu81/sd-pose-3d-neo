@@ -4,7 +4,7 @@
 
 [![Forge Neo](https://img.shields.io/badge/Forge-Neo-blue)](https://github.com/Haoming02/sd-webui-forge-classic/tree/neo)
 [![Gradio](https://img.shields.io/badge/Gradio-4.40.0-orange)](https://gradio.app/)
-[![Version](https://img.shields.io/badge/Version-0.1.0-brightgreen)](https://github.com/eduardoabreu81/sd-pose-3d-neo)
+[![Version](https://img.shields.io/badge/Version-0.1.1-brightgreen)](https://github.com/eduardoabreu81/sd-pose-3d-neo)
 [![License](https://img.shields.io/badge/License-AGPL--3.0-green.svg)](LICENSE)
 
 > **Extension for [Stable Diffusion WebUI Forge - Neo](https://github.com/Haoming02/sd-webui-forge-classic/tree/neo)**
@@ -34,6 +34,11 @@ Pose up to **4 figures in 3D** in a panel inside txt2img and img2img, turn the c
 
 ## 🆕 What's New
 
+### v0.1.1
+
+- **No more Weight** - the 3D pose ControlNet copies the pose and the proportions, not the shape of a body: thin, plump or muscular, the picture came out the same ([see it](https://github.com/eduardoabreu81/sd-pose-3d-neo/wiki/Gallery#bodies)). The Weight slider and the presets that only changed it (Slim woman, Plump woman, Big man, Heavy) are gone; give the shape in the prompt
+- Scenes saved with a weight still load, without it
+
 ### v0.1.0 - First Release
 
 - **Up to 4 figures** with MakeHuman's body - woman ↔ man, child ↔ adult, weight, height and head size, and 10 body presets
@@ -50,8 +55,9 @@ Pose up to **4 figures in 3D** in a panel inside txt2img and img2img, turn the c
 ### 🧍 Figures
 
 - **Up to 4 figures**, each with its own color, so the 3D pose ControlNet tells them apart
-- A realistic body - **MakeHuman's** base mesh with its targets: **woman ↔ man**, **child ↔ adult**, **weight**, **height** (90 to 210 cm) and **head size**
-- **10 body presets**: Adult woman, Slim woman, Plump woman, Adult man, Big man, Heavy, Anime girl, Anime boy, Teen, Child
+- A realistic body - **MakeHuman's** base mesh with its targets: **woman ↔ man**, **child ↔ adult**, **height** (90 to 210 cm) and **head size**
+- **6 body presets**: Adult woman, Adult man, Anime girl, Anime boy, Teen, Child
+- **The shape comes from the prompt** - thin, plump, curvy, muscular: the 3D pose ControlNet copies the proportions, not the shape, so the panel has no weight ([with and without the words](https://github.com/eduardoabreu81/sd-pose-3d-neo/wiki/Gallery#bodies))
 - **Called** - what the prompt calls the figure when there are several: *an old man in a suit*, *a little girl in a yellow dress*... Left empty, it comes from the body (a woman, a girl, a man, a boy)
 
 ### 🦾 Posing
@@ -144,7 +150,7 @@ In the panel, **Add to the prompt on Send** (Output section) turns the prompt te
 - **Edit a figure's Tags** after posing it by hand: the preset's tags describe the preset
 - **Give each figure its looks in Called** (*a man in a black suit*), not in the rest of the prompt, where they would go to everyone
 - **Keep the figures apart** in the picture: overlapping figures are hard to tell apart
-- The 3D model copies the proportions, hardly the finer shape of a body: write that in the prompt (muscular, plump, wide hips...) - [with and without the words](https://github.com/eduardoabreu81/sd-pose-3d-neo/wiki/Gallery#bodies)
+- **Write the body's shape in the prompt** (muscular, plump, wide hips...): the 3D model copies the proportions, not the shape - [with and without the words](https://github.com/eduardoabreu81/sd-pose-3d-neo/wiki/Gallery#bodies)
 - Some poses are hard for the model whatever the picture (back to back, for example): say it in the prompt too
 
 The **[wiki](https://github.com/eduardoabreu81/sd-pose-3d-neo/wiki)** has the details: every control, the prompt's rules, the outputs, scene files, troubleshooting and development.

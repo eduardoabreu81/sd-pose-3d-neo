@@ -12,7 +12,7 @@ import re
 import gradio as gr
 from modules import script_callbacks, scripts, shared
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 MODEL_URL = "https://huggingface.co/toyxyz/Anima_ControlNet-LLLite/resolve/main/anima_3dpose_6200.safetensors"
 MODEL_FILE = "anima_3dpose_6200.safetensors"

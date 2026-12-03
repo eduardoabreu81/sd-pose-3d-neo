@@ -133,7 +133,7 @@ test("a body from an old scene still loads", () => {
     assert.equal(b.height, 178);
     assert.equal(b.gender, 1);
     assert.equal(b.waist, undefined, "the old measures are left behind");
-    assert.ok(b.weight > 0.5, "a heavier build is a heavier body");
+    assert.equal(normalizeBody({ height: 170, gender: 0, weight: 0.9 }).weight, undefined, "a 0.1.0 weight is left behind");
     assert.ok(BONE.head);
 });
 
