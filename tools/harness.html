@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pose 3D harness</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+    body { margin: 0; background: #16161a; color: #ddd; font: 14px system-ui, sans-serif; }
+    .wrap { padding: 12px; max-width: 1400px; }
+    .harness-size { margin: 0 0 8px; display: flex; gap: 8px; align-items: center; }
+    .harness-size input { width: 70px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+    <div class="harness-size">
+        Output: <input id="w" type="number" value="768"> × <input id="h" type="number" value="1152">
+        Prompt: <textarea id="prompt" rows="1" cols="70">1girl, solo</textarea>
+    </div>
+    <div class="pose3d" data-tab="harness"></div>
+</div>
+<script type="module">
+    import { mountPose3D } from "../pose3d/app.js";
+    const size = () => ({ w: Number(document.getElementById("w").value), h: Number(document.getElementById("h").value) });
+    window.pose3d = mountPose3D(document.querySelector(".pose3d"), {
+        getSize: size,
+        // the dev server saves what it gets (tools/dev_server.py)
+        sendToControlNet: async (blob, unit, mode) => {
+            const r = await fetch(`/save?name=harness_${mode}.png`, { method: "POST", body: blob });
+            return `Saved ${await r.text()}`;
+        },
+        controlNetUnits: () => [0, 1, 2],
+        getPrompt: () => document.getElementById("prompt").value,
+        setPrompt: (text) => (document.getElementById("prompt").value = text),
+    });
+    document.getElementById("prompt").addEventListener("input", () => window.pose3d.promptChanged());
+    for (const id of ["w", "h"]) document.getElementById(id).addEventListener("change", () => window.pose3d.sizeChanged());
+</script>
+</body>
+</html>
