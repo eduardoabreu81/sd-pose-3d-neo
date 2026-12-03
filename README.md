@@ -144,7 +144,7 @@ In the panel, **Add to the prompt on Send** (Output section) turns the prompt te
 - **Edit a figure's Tags** after posing it by hand: the preset's tags describe the preset
 - **Give each figure its looks in Called** (*a man in a black suit*), not in the rest of the prompt, where they would go to everyone
 - **Keep the figures apart** in the picture: overlapping figures are hard to tell apart
-- The 3D model copies the proportions, hardly the finer shape of a body: write that in the prompt (muscular, plump, wide hips...)
+- The 3D model copies the proportions, hardly the finer shape of a body: write that in the prompt (muscular, plump, wide hips...) - [with and without the words](https://github.com/eduardoabreu81/sd-pose-3d-neo/wiki/Gallery#bodies)
 - Some poses are hard for the model whatever the picture (back to back, for example): say it in the prompt too
 
 The **[wiki](https://github.com/eduardoabreu81/sd-pose-3d-neo/wiki)** has the details: every control, the prompt's rules, the outputs, scene files, troubleshooting and development.
