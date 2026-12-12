@@ -48,6 +48,8 @@ Pose up to **4 figures in 3D** in a panel inside txt2img and img2img, turn the c
 - **The prompt written for you** - each pose's tags and the camera's (`from side`, `from above`...); with several figures, how many at the start and a sentence per figure, from left to right
 - **The Anima 3D pose model downloaded** on the first start, when no ControlNet folder has it
 
+Full version history: [Changelog](https://github.com/eduardoabreu81/sd-pose-3d-neo/wiki/Changelog) on the wiki.
+
 ---
 
 ## 🎯 Features
