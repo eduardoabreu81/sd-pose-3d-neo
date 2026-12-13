@@ -164,12 +164,18 @@
         });
     }
 
-    onUiLoaded(() => {
+    // Gradio 6 mounts an accordion's children only when it is first opened, after onUiLoaded:
+    // the hosts are looked for again on every UI update, the ready flag keeps each one initialized once
+    function mountHosts() {
         gradioApp().querySelectorAll(".pose3d[data-tab]").forEach((host) => {
             if (!host.dataset.ready) {
                 host.dataset.ready = "1";
                 initPanel(host);
             }
         });
+    }
+    onUiLoaded(() => {
+        mountHosts();
     });
+    if (typeof onAfterUiUpdate === "function") onAfterUiUpdate(mountHosts);
 })();
