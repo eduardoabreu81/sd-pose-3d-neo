@@ -3,11 +3,12 @@
 <div align="center">
 
 [![Forge Neo](https://img.shields.io/badge/Forge-Neo-blue)](https://github.com/Haoming02/sd-webui-forge-classic/tree/neo)
-[![Gradio](https://img.shields.io/badge/Gradio-4.40.0-orange)](https://gradio.app/)
+[![reForge](https://img.shields.io/badge/reForge-Gradio_6-blue)](https://github.com/Panchovix/stable-diffusion-webui-reForge)
+[![Gradio](https://img.shields.io/badge/Gradio-4.40_%7C_6-orange)](https://gradio.app/)
 [![Version](https://img.shields.io/badge/Version-0.1.2-brightgreen)](https://github.com/eduardoabreu81/sd-pose-3d-neo)
 [![License](https://img.shields.io/badge/License-AGPL--3.0-green.svg)](LICENSE)
 
-> **Extension for [Stable Diffusion WebUI Forge - Neo](https://github.com/Haoming02/sd-webui-forge-classic/tree/neo)**
+> **Extension for [Stable Diffusion WebUI Forge - Neo](https://github.com/Haoming02/sd-webui-forge-classic/tree/neo) and [reForge](https://github.com/Panchovix/stable-diffusion-webui-reForge)**
 
 </div>
 
@@ -123,9 +124,9 @@ Each scene large, next to its 3D picture, is in the **[Gallery](https://github.c
 
 ## 📦 Installation
 
-1. In Forge Neo, open **Extensions > Install from URL**
+1. In Forge Neo or reForge, open **Extensions > Install from URL**
 2. Paste `https://github.com/eduardoabreu81/sd-pose-3d-neo` and click **Install**
-3. Restart Forge Neo
+3. Restart the WebUI
 
 On that start, when no ControlNet folder has an `anima_3dpose` model, the extension downloads **`anima_3dpose_6200.safetensors`** (49 MB) from [toyxyz/Anima_ControlNet-LLLite](https://huggingface.co/toyxyz/Anima_ControlNet-LLLite) into `models/ControlNet`. The file is kept only when its size and SHA-256 match; if the download fails, Forge Neo starts anyway and the console gives the link to get it yourself.
 
