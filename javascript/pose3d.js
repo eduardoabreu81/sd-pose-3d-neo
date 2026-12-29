@@ -11,27 +11,6 @@
     const BASE = new URL(SELF.includes("/javascript/pose3d.js") ? SELF.replace(/javascript\/pose3d\.js.*$/, "") : "file=extensions/sd-pose-3d-neo/", document.baseURI).href;
     const STAMP = (SELF.split("?")[1] || String(Date.now())).replace(/[^0-9.]/g, "");
 
-    // the model a unit is set to when it has none, for each kind of picture the panel sends
-    const MODEL_HINTS = {
-        model: [/3dpose(?!_outline)/i, /3dpose/i],
-        openpose: [/openpose/i],
-        openpose_hands: [/openpose/i],
-        depth: [/depth/i],
-        mask: [],
-    };
-    // one ControlNet for every kind of control, except the shaded 3D model; not one that names another model family
-    const UNION = /^(?!.*(?:qwen|z[-_ ]?image|minimax|krea|flux)).*(?:union|promax)/i;
-
-    // the names to look for, best first
-    function modelHints(app, mode) {
-        const hints = [...(MODEL_HINTS[mode] || [])];
-        if (mode === "model" || !hints.length) return hints;
-        // the other ControlNets do not fit Qwen-Image 2.1, whatever their names say
-        const checkpoint = app.querySelector("#setting_sd_model_checkpoint input")?.value || "";
-        if (/qwen.*2[._]?1/i.test(checkpoint)) hints.unshift(/qwen.*2[._]?1.*union/i);
-        return [...hints, UNION];
-    }
-
     const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
     function numberOf(app, id, fallback) {
@@ -50,28 +29,48 @@
             const m = node.id.match(/ControlNet-(\d+)_input_image$/);
             if (m) units.push(Number(m[1]));
         });
+        // Gradio 6 has nothing of a closed accordion on the page: the first unit is there once ControlNet is open, the
+        // others are counted by their own accordions (reForge)
+        unitAccordions(app, tab).forEach((_, i) => units.includes(i) || units.push(i));
+        if (!units.length && app.querySelector(`#${tab}_controlnet`)) units.push(0);
         return units.sort((a, b) => a - b);
     }
 
-    // Gradio 4's dropdown: its list shows on focus; an option is picked on mousedown
+    // reForge has an accordion per unit, Forge Neo has tabs
+    function unitAccordions(app, tab) {
+        return [...app.querySelectorAll(`#${tab}_controlnet .label-wrap`)].filter((label) => /^ControlNet Unit \d/.test(label.textContent.trim()));
+    }
+
+    function unfold(label) {
+        if (label && !label.classList.contains("open")) label.click();
+    }
+
+    async function waitFor(find, ms = 5000) {
+        for (let waited = 0; waited < ms; waited += 50) {
+            const found = find();
+            if (found) return found;
+            await sleep(50);
+        }
+        return find();
+    }
+
+    // the dropdown's list shows on focus; an option is picked on mousedown (Gradio 4 and 6)
     async function pickModel(app, prefix, mode) {
         const box = app.querySelector(`#${prefix}_controlnet_model_dropdown`);
         const input = box?.querySelector("input");
         if (!input) return null;
         const current = input.value.trim();
         if (current && current !== "None") return null;
-        const hints = modelHints(app, mode);
-        if (!hints.length) return null;
+        const { pickControlNet } = await import(`${BASE}pose3d/models.js?${STAMP}`);
         input.dispatchEvent(new Event("focus"));
         input.focus();
         await sleep(80);
         // each option carries its value as aria-label
-        const options = [...box.querySelectorAll("ul.options li[role=option]")];
-        let chosen = null;
-        for (const hint of hints) {
-            chosen = options.find((li) => hint.test(li.getAttribute("aria-label") || ""));
-            if (chosen) break;
-        }
+        const options = [...box.querySelectorAll("[role=option]")];
+        const nameOf = (li) => li.getAttribute("aria-label") || "";
+        const valueOf = (id) => app.querySelector(`#${id} input`)?.value || "";
+        const name = pickControlNet(options.map(nameOf), mode, valueOf("setting_sd_model_checkpoint"), valueOf("forge_ui_preset"));
+        const chosen = name && options.find((li) => nameOf(li) === name);
         if (chosen) chosen.dispatchEvent(new MouseEvent("mousedown", { bubbles: true }));
         input.blur();
         input.dispatchEvent(new Event("blur"));
@@ -80,14 +79,16 @@
 
     async function sendToControlNet(app, tab, blob, unit, mode) {
         const prefix = unitPrefix(tab, unit);
-        const canvas = app.querySelector(`#${prefix}_input_image .forge-container`);
-        if (!canvas) throw new Error(`ControlNet unit ${unit + 1} was not found on the page.`);
+        const findCanvas = () => app.querySelector(`#${prefix}_input_image .forge-container`);
 
-        // open ControlNet and show the unit, so that what changed is in front of the user
-        const accordion = app.querySelector(`#${tab}_controlnet .label-wrap`);
-        if (accordion && !accordion.classList.contains("open")) accordion.click();
+        // open ControlNet and show the unit, so that what changed is in front of the user; Gradio 6 only then has it
+        unfold(app.querySelector(`#${tab}_controlnet .label-wrap`));
         const tabs = app.querySelectorAll(`#${tab}_controlnet_tabs > .tab-nav button, #${tab}_controlnet_tabs [role=tab]`);
         if (tabs[unit]) tabs[unit].click();
+        await waitFor(() => findCanvas() || unitAccordions(app, tab)[unit]);
+        unfold(unitAccordions(app, tab)[unit]);
+        const canvas = await waitFor(findCanvas);
+        if (!canvas) throw new Error(`ControlNet unit ${unit + 1} was not found on the page.`);
         await sleep(50);
 
         // ForgeCanvas takes a file dropped on it
@@ -128,7 +129,11 @@
                 panel = mountPose3D(host, {
                     getSize,
                     controlNetUnits: () => controlNetUnits(app, tab),
-                    sendToControlNet: (blob, unit, mode) => sendToControlNet(app, tab, blob, unit, mode),
+                    sendToControlNet: async (blob, unit, mode) => {
+                        const message = await sendToControlNet(app, tab, blob, unit, mode);
+                        panel?.refreshUnits();
+                        return message;
+                    },
                     getPrompt: () => promptBox()?.value ?? null,
                     setPrompt: (text) => {
                         const box = promptBox();

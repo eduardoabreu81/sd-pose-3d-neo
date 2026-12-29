@@ -96,11 +96,11 @@ Full version history: [Changelog](https://github.com/eduardoabreu81/sd-pose-3d-n
 | Output | For |
 | --- | --- |
 | **3D model (Anima 3D pose)** | Anima, with toyxyz's `anima_3dpose` ControlNet-LLLite - copies the pose and the proportions |
-| **OpenPose** / **OpenPose + hands** | OpenPose and Union ControlNets (SDXL, SD 1.5...) |
-| **Depth** | depth ControlNets (SDXL, SD 1.5...) |
+| **OpenPose** / **OpenPose + hands** | OpenPose and Union ControlNets (SDXL, SD 1.5...), and the ones of Qwen-Image 2.1, Z-Image, MOSS-Image and Krea 2 with [ControlNet Plus](https://github.com/eduardoabreu81/sd-forge-controlnet-plus) |
+| **Depth** | the same models' depth ControlNets |
 | **Mask** | a silhouette per figure, one color each, for inpainting and regional prompts |
 
-- **Send to ControlNet** opens ControlNet, puts the picture in the unit you pick, turns it on and, when it has no model yet, picks one whose name fits (`anima_3dpose`, `openpose` or `depth`, then a `union` one)
+- **Send to ControlNet** opens ControlNet, puts the picture in the unit you pick, turns it on and, when it has no model yet, picks the one that fits your checkpoint: its own file for Qwen-Image 2.1, Z-Image, MOSS-Image and Krea 2, or else one with `anima_3dpose`, `openpose`, `depth` or `union` in its name
 - **⤓ PNG** and **⤓ OpenPose JSON** download the picture and the keypoints; **Save scene** / **Load scene** keep the whole setup as a JSON file
 
 ### ✍️ The Prompt
