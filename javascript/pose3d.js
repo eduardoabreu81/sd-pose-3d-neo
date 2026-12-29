@@ -19,6 +19,18 @@
         depth: [/depth/i],
         mask: [],
     };
+    // one ControlNet for every kind of control, except the shaded 3D model; not one that names another model family
+    const UNION = /^(?!.*(?:qwen|z[-_ ]?image|minimax|krea|flux)).*(?:union|promax)/i;
+
+    // the names to look for, best first
+    function modelHints(app, mode) {
+        const hints = [...(MODEL_HINTS[mode] || [])];
+        if (mode === "model" || !hints.length) return hints;
+        // the other ControlNets do not fit Qwen-Image 2.1, whatever their names say
+        const checkpoint = app.querySelector("#setting_sd_model_checkpoint input")?.value || "";
+        if (/qwen.*2[._]?1/i.test(checkpoint)) hints.unshift(/qwen.*2[._]?1.*union/i);
+        return [...hints, UNION];
+    }
 
     const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -48,7 +60,7 @@
         if (!input) return null;
         const current = input.value.trim();
         if (current && current !== "None") return null;
-        const hints = MODEL_HINTS[mode] || [];
+        const hints = modelHints(app, mode);
         if (!hints.length) return null;
         input.dispatchEvent(new Event("focus"));
         input.focus();
